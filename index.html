@@ -231,6 +231,12 @@ function mostrarMensagem(texto) {
 async function cadastrarConta() {
   const email = document.getElementById('email-conta').value.trim();
   const senha = document.getElementById('senha-conta').value;
+  const aceitou = document.getElementById('aceite-termos').checked;
+
+  if (!aceitou) {
+    mostrarMensagem('Você precisa aceitar os Termos de Uso e a Política de Privacidade.');
+    return;
+  }
 
   if (!email || !senha) {
     mostrarMensagem('Preencha o e-mail e a senha.');
