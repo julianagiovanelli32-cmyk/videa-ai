@@ -1,9 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videa AI - Crie vídeos com inteligência artificial</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b20;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302348}
+.logo{font-size:27px;font-weight:bold;color:#c5a3ff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 55px}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#bd8cff}
+.hero p{color:#c5bbd7;font-size:17px;line-height:1.6}
+button{background:linear-gradient(90deg,#8b45e8,#c15bdb);border:0;color:white;padding:14px 24px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.generator{max-width:650px;margin:25px auto;background:#211735;padding:25px;border-radius:18px;text-align:left}
+label{display:block;margin:15px 0 8px}
+textarea,select{width:100%;padding:14px;border-radius:9px;border:1px solid #59436e;background:#160f25;color:white;font-size:15px}
+.generator button{width:100%;margin-top:18px}
+#mensagem{text-align:center;color:#d4b8ff;margin-top:15px}
+section{padding:55px 7%;text-align:center}
+h2{font-size:30px}
+.features,.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.card{background:#211735;padding:25px;border:1px solid #49335f;border-radius:15px}
+.card h3{color:#d0aaff}
+.price{font-size:27px;font-weight:bold;margin:18px 0}
+.card p{color:#c5bbd7;line-height:1.5}
+.card button{width:100%;margin-top:12px}
+.popular{border:2px solid #b77cff}
+footer{text-align:center;padding:30px;color:#a99bbd;border-top:1px solid #302348}
+@media(max-width:600px){.hero h1{font-size:32px}nav a{margin-left:7px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ VIDEA AI</div>
+<nav>
+<a href="#criar">Criar vídeo</a>
+<a href="#planos">Planos</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Sua ideia. Seu vídeo. <span>Sua criação.</span></h1>
+<p>Transforme textos e imagens em vídeos incríveis com inteligência artificial.<br>Crie conteúdos para redes sociais, negócios e muito mais.</p>
+<button onclick="document.getElementById('criar').scrollIntoView({behavior:'smooth'})">Começar a criar</button>
+
+<div class="generator" id="criar">
+<h2>Crie seu vídeo com IA</h2>
+  <label>Como deseja criar seu vídeo?</label>
+<select id="modo-geracao" onchange="alterarModoGeracao()">
+  <option value="texto">Texto para vídeo</option>
+  <option value="imagem">Imagem para vídeo</option>
+</select>
+
+<div id="area-imagem" style="display:none">
+  <label>Escolha uma imagem da sua galeria</label>
+  <input
+    type="file"
+    id="imagem-video"
+    accept="image/jpeg,image/png,image/webp"
+    style="width:100%;padding:12px;background:#160f25;color:white;border-radius:9px"
+  >
+
+  <img
+    id="previa-imagem"
+    style="display:none;max-width:100%;max-height:250px;margin-top:15px;border-radius:12px"
+  >
+</div>
+<label>Descreva o vídeo que deseja criar</label>
+<textarea id="prompt" rows="4" placeholder="Exemplo: Uma mulher caminhando em uma praia ao pôr do sol..."></textarea>
+<label>Formato do vídeo</label>
+<select id="formato">
+<option>Vertical 9:16</option>
+<option>Horizontal 16:9</option>
+<option>Quadrado 1:1</option>
+</select>
+<label>Duração desejada</label>
+<select id="duracao">
+<option>5 segundos</option>
+<option>10 segundos</option>
+<option>15 segundos</option>
+</select>
+<button onclick="gerar()">Gerar meu vídeo</button>
+<div id="mensagem"></div>
+</div>
+</div>
+
+<section>
+<h2>O que você pode criar?</h2>
+<div class="features">
+<div class="card"><h3>Vídeos realistas</h3><p>Transforme suas ideias em cenas com aparência cinematográfica.</p></div>
+<div class="card"><h3>Imagem em movimento</h3><p>Dê vida às suas imagens e fotografias.</p></div>
+<div class="card"><h3>Vozes e narração</h3><p>Crie conteúdos com narração em português.</p></div>
+<div class="card"><h3>Personagens com IA</h3><p>Crie personagens para seus conteúdos e histórias.</p></div>
+</div>
+</section>
+
+<section id="planos">
+<h2>Escolha seu plano</h2>
+<p>Encontre o plano ideal para suas criações.</p>
+<div class="plans">
+<div class="card">
+<h3>Básico</h3>
+<div class="price">R$ 79,90<small>/mês</small></div>
+<p>Para começar a criar.</p>
+<p>Acesso à plataforma</p>
+<p>Créditos mensais de geração</p>
+<button onclick="assinar('Básico')">Escolher plano</button>
+</div>
+<div class="card popular">
+<h3>Criador</h3>
+<div class="price">R$ 149,90<small>/mês</small></div>
+<p>Para criadores de conteúdo.</p>
+<p>Mais créditos mensais</p>
+<p>Recursos avançados</p>
+<button onclick="assinar('Criador')">Escolher plano</button>
+</div>
+<div class="card">
+<h3>Profissional</h3>
+<div class="price">R$ 260,00<small>/mês</small></div>
+<p>Para uso profissional.</p>
+<p>Alto volume de créditos</p>
+<p>Recursos avançados</p>
+<button onclick="assinar('Profissional')">Escolher plano</button>
+</div>
+<div class="card">
+<h3>Empresarial</h3>
+<div class="price">R$ 530,00<small>/mês</small></div>
+<p>Para empresas e equipes.</p>
+<p>Mais capacidade de criação</p>
+<p>Atendimento prioritário</p>
+<button onclick="assinar('Empresarial')">Escolher plano</button>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Videa AI. Todos os direitos reservados.</p>
+<p>Sua criatividade não tem limites.</p>
+
 <p>
 <a href="privacidade.html" style="color:#c5a3ff;margin:8px;">Política de Privacidade</a>
 |
 <a href="termos.html" style="color:#c5a3ff;margin:8px;">Termos de Uso</a>
-|
+  |
 <a href="cookies.html" style="color:#c5a3ff;margin:8px;">Política de Cookies</a>
-|
-<a href="pagamentos.html" style="color:#c5a3ff;margin:8px;">Pagamentos e Reembolsos</a>
 </p>
+
+<p>Contato: julianagiovanelli.32@gmail.com</p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script> function alterarModoGeracao() {
+  const modo = document.getElementById('modo-geracao').value;
+  const areaImagem = document.getElementById('area-imagem');
+
+  areaImagem.style.display = modo === 'imagem' ? 'block' : 'none';
+}
+
+document.getElementById('imagem-video').addEventListener('change', function() {
+  const arquivo = this.files[0];
+  const previa = document.getElementById('previa-imagem');
+
+  if (!arquivo) {
+    previa.style.display = 'none';
+    return;
+  }
+
+  previa.src = URL.createObjectURL(arquivo);
+  previa.style.display = 'block';
+});
+const clienteSupabase = window.supabase.createClient(
+  'https://xlwcwfqhcqlipbowrzra.supabase.co',
+  'sb_publishable_YG4W48cB3eR3Kh9Rm3rWfw_3-LED-QN'
+);
+
+// Área de cadastro e login
+const areaConta = document.createElement('section');
+areaConta.id = 'area-conta';
+areaConta.innerHTML = `
+  <div class="generator">
+    <h2>Minha conta Videa AI</h2>
+    <p id="estado-conta">Entre ou crie sua conta gratuitamente.</p>
+
+    <label>E-mail</label>
+    <input id="email-conta" type="email"
+      placeholder="Seu e-mail"
+      style="width:100%;padding:14px;border-radius:9px;
+      background:#160f25;color:white;border:1px solid #59436e">
+
+    <label>Senha</label>
+    <input id="senha-conta" type="password"
+      placeholder="Crie uma senha"
+      style="width:100%;padding:14px;border-radius:9px;
+      background:#160f25;color:white;border:1px solid #59436e">
+
+    <button onclick="cadastrarConta()" style="width:100%;margin-top:15px">
+    <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.5;margin-top:18px">
+  <input type="checkbox" id="aceite-termos" style="width:18px;height:18px;flex-shrink:0">
+  <span>
+    Li e aceito os
+    <a href="termos.html" target="_blank" style="color:#c5a3ff">Termos de Uso</a>
+    e a
+    <a href="privacidade.html" target="_blank" style="color:#c5a3ff">Política de Privacidade</a>.
+  </span>
+</label>
+      Criar minha conta
+    </button>
+
+    <button onclick="entrarConta()" style="width:100%;margin-top:10px">
+      Entrar
+    </button>
+
+    <button onclick="sairConta()" style="width:100%;margin-top:10px">
+      Sair da conta
+    </button>
+
+    <p id="mensagem-conta"></p>
+  </div>
+`;
+
+document.querySelector('header').after(areaConta);
+
+function mostrarMensagem(texto) {
+  document.getElementById('mensagem-conta').textContent = texto;
+}
+
+async function cadastrarConta() {
+  const email = document.getElementById('email-conta').value.trim();
+  const senha = document.getElementById('senha-conta').value;
+  const aceitou = document.getElementById('aceite-termos').checked;
+
+  if (!aceitou) {
+    mostrarMensagem('Você precisa aceitar os Termos de Uso e a Política de Privacidade.');
+    return;
+  }
+
+  if (!email || !senha) {
+    mostrarMensagem('Preencha o e-mail e a senha.');
+    return;
+  }
+
+  if (senha.length < 6) {
+    mostrarMensagem('A senha precisa ter pelo menos 6 caracteres.');
+    return;
+  }
+
+  mostrarMensagem('Criando sua conta...');
+
+  const { data, error } = await clienteSupabase.auth.signUp({
+    email: email,
+    password: senha
+  });
+
+  if (error) {
+    mostrarMensagem(error.message);
+    return;
+  }
+
+  if (data.session) {
+    mostrarMensagem('Conta criada! Você já está conectado.');
+  } else {
+    mostrarMensagem('Conta criada! Confira seu e-mail para confirmar o cadastro.');
+  }
+}
+
+async function entrarConta() {
+  const email = document.getElementById('email-conta').value.trim();
+  const senha = document.getElementById('senha-conta').value;
+
+  if (!email || !senha) {
+    mostrarMensagem('Informe seu e-mail e sua senha.');
+    return;
+  }
+
+  mostrarMensagem('Entrando...');
+
+  const { error } = await clienteSupabase.auth.signInWithPassword({
+    email: email,
+    password: senha
+  });
+
+  if (error) {
+    mostrarMensagem(error.message);
+  } else {
+    mostrarMensagem('Login realizado com sucesso!');
+  }
+}
+
+async function sairConta() {
+  const { error } = await clienteSupabase.auth.signOut();
+
+  if (error) {
+    mostrarMensagem(error.message);
+  } else {
+    mostrarMensagem('Você saiu da sua conta.');
+  }
+}
+
+
+async function atualizarConta() {
+  const { data } = await clienteSupabase.auth.getSession();
+  const usuario = data.session?.user;
+
+  const estado = document.getElementById('estado-conta');
+
+  let saldo = document.getElementById('saldo-creditos');
+
+  if (!saldo) {
+    saldo = document.createElement('div');
+    saldo.id = 'saldo-creditos';
+    saldo.style.cssText =
+      'background:#211735;padding:18px;margin-top:15px;border-radius:12px;text-align:center;color:#d0aaff;font-size:20px;font-weight:bold;';
+    estado.insertAdjacentElement('afterend', saldo);
+  }
+
+  if (!usuario) {
+    estado.textContent = 'Entre ou crie sua conta gratuitamente.';
+    saldo.textContent = '';
+    return;
+  }
+
+  estado.textContent = 'Conectado: ' + usuario.email;
+  saldo.textContent = 'Carregando créditos...';
+
+  const { data: registro, error } = await clienteSupabase
+    .from('creditos_usuarios')
+    .select('creditos, creditos_mensais')
+    .eq('user_id', usuario.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Erro ao consultar créditos:', error);
+    saldo.textContent = 'Não foi possível carregar seus créditos.';
+    return;
+  }
+
+  if (!registro) {
+    saldo.textContent = 'Créditos não encontrados.';
+    return;
+  }
+
+const totalCreditos = (registro.creditos || 0) + (registro.creditos_mensais || 0);
+saldo.textContent = '✦ ' + totalCreditos + ' créditos disponíveis';
+}
+
+clienteSupabase.auth.onAuthStateChange(() => {
+  setTimeout(atualizarConta, 0);
+});
+
+atualizarConta();
+
+
+
+
+async function gerar() {
+  const descricao = document.getElementById('prompt').value.trim();
+  const formatoSelecionado = document.getElementById('formato').value;
+  const duracaoSelecionada = document.getElementById('duracao').value;
+  const mensagem = document.getElementById('mensagem');
+  const modo = document.getElementById('modo-geracao').value;
+  const arquivo = document.getElementById('imagem-video').files[0];
+
+  if (!descricao) {
+    mensagem.textContent = 'Escreva uma descrição para seu vídeo.';
+    return;
+  }
+
+  const { data: sessao } = await clienteSupabase.auth.getSession();
+
+  if (!sessao.session) {
+    mensagem.textContent = 'Entre na sua conta antes de gerar um vídeo.';
+    return;
+  }
+
+  if (modo === 'imagem' && !arquivo) {
+    mensagem.textContent = 'Escolha uma imagem da sua galeria.';
+    return;
+  }
+
+  if (modo === 'imagem' && !['image/jpeg', 'image/png', 'image/webp'].includes(arquivo.type)) {
+    mensagem.textContent = 'Escolha uma imagem JPG, PNG ou WEBP.';
+    return;
+  }
+
+  if (modo === 'imagem' && arquivo.size > 20 * 1024 * 1024) {
+    mensagem.textContent = 'A imagem deve ter no máximo 20 MB.';
+    return;
+  }
+
+  const formatos = {
+    'Vertical 9:16': 'vertical',
+    'Horizontal 16:9': 'horizontal',
+    'Quadrado 1:1': 'square'
+  };
+
+  const duracao = parseInt(duracaoSelecionada);
+
+  mensagem.textContent = 'Enviando seu pedido para a inteligência artificial...';
+
+  let corpo;
+
+  if (modo === 'imagem') {
+    corpo = new FormData();
+    corpo.append('prompt', descricao);
+    corpo.append('duration', duracao);
+    corpo.append('format', formatos[formatoSelecionado]);
+    corpo.append('image', arquivo);
+  } else {
+    corpo = {
+      prompt: descricao,
+      duration: duracao,
+      format: formatos[formatoSelecionado]
+    };
+  }
+
+  const { data, error } = await clienteSupabase.functions.invoke(
+    'gerar-video',
+    { body: corpo }
+  );
+
+  if (error) {
+    mensagem.textContent = 'Não foi possível solicitar o vídeo. Tente novamente.';
+    console.error(error);
+    return;
+  }
+
+  if (!data || !data.success) {
+    mensagem.textContent = data?.error || 'Erro ao solicitar o vídeo.';
+    return;
+  }
+
+  mensagem.textContent = 'Pedido enviado! Seu vídeo está sendo criado. Aguarde...';
+
+  for (let tentativa = 0; tentativa < 60; tentativa++) {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+
+    const { data: resultado, error: erroConsulta } =
+      await clienteSupabase.functions.invoke('consultar-video', {
+        body: { project_id: data.project_id }
+      });
+
+    if (erroConsulta) continue;
+
+    if (resultado?.status === 'complete') {
+      const videoUrl = resultado.downloads?.[0]?.url;
+
+      if (!videoUrl) {
+        mensagem.textContent = 'Vídeo concluído, mas o endereço para assistir não foi encontrado.';
+        return;
+      }
+
+      mensagem.textContent = 'Seu vídeo está pronto! ❤️';
+
+      const video = document.createElement('video');
+      video.src = videoUrl;
+      video.controls = true;
+      video.playsInline = true;
+      video.style.maxWidth = '100%';
+      video.style.display = 'block';
+
+      mensagem.insertAdjacentElement('afterend', video);
+
+      const link = document.createElement('a');
+      link.href = videoUrl;
+      link.download = 'meu-video.mp4';
+      link.textContent = 'Baixar meu vídeo';
+
+      video.insertAdjacentElement('afterend', link);
+      return;
+    }
+
+    if (resultado?.status === 'error' || resultado?.status === 'canceled') {
+      mensagem.textContent = 'Não foi possível concluir a geração do vídeo.';
+      return;
+    }
+
+    mensagem.textContent = 'Seu vídeo ainda está sendo criado. Aguarde...';
+  }
+
+  mensagem.textContent = 'A geração está demorando. Tente consultar novamente mais tarde.';
+}
+  
+  
+
+async function assinar(plano) {
+  const { data: sessao } = await clienteSupabase.auth.getSession();
+
+  if (!sessao.session) {
+    alert('Entre na sua conta antes de assinar.');
+    return;
+  }
+
+  try {
+    const { data, error } = await clienteSupabase.functions.invoke(
+      'criar-assinatura',
+      { body: { plano: plano.toLowerCase() } }
+    );
+
+    if (error || !data?.link_pagamento) {
+      throw error || new Error('Falha ao criar assinatura');
+    }
+
+    window.location.href = data.link_pagamento;
+  } catch (erro) {
+    console.error(erro);
+    alert('Não foi possível iniciar o pagamento. Tente novamente.');
+  }
+}
+  
+</script>
+</body>
+</html>
