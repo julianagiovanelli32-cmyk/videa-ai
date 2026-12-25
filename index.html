@@ -477,7 +477,11 @@ async function gerar() {
     }
 
     if (resultado?.status === 'error' || resultado?.status === 'canceled') {
-      mensagem.textContent = 'Não foi possível concluir a geração do vídeo.';
+      const detalheFalha = resultado.error || resultado.provider_status || resultado.status;
+      mensagem.textContent = detalheFalha
+        ? 'A Viggle não conseguiu concluir o vídeo: ' + detalheFalha
+        : 'A Viggle não conseguiu concluir o vídeo. Verifique novamente mais tarde.';
+      console.error('Falha na geração do vídeo:', resultado);
       return;
     }
 
